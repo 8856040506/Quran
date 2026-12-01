@@ -1,23 +1,32 @@
 const API = "https://api.alquran.cloud/v1";
 const EDITION = "en.transliteration";
 const $ = (s) => document.querySelector(s);
-let surahs = [], allAyahs = [], activeTab = "para", activeMode = null, activeNumber = null;
+let surahs = [], allAyahs = [], activeTab = "surah", activeMode = null, activeNumber = null;
 let showBookmarksOnly = false, verseSize = 18;
 let bookmarks = new Set(JSON.parse(localStorage.getItem("quranBookmarks") || "[]"));
 let lastRead = JSON.parse(localStorage.getItem("quranLastRead") || "null");
 
 function toast(message){const el=$("#toast");el.textContent=message;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2200)}
 async function getJSON(url){const r=await fetch(url);if(!r.ok)throw new Error("Request failed ("+r.status+")");const j=await r.json();if(j.code && j.code!==200)throw new Error(j.status||"Quran data unavailable");return j.data}
-function cacheData(){try{localStorage.setItem("quranAyahs",JSON.stringify(allAyahs));localStorage.setItem("quranSurahs",JSON.stringify(surahs));localStorage.setItem("quranCacheAt",String(Date.now()))}catch(e){}}
+function cacheData(){try{localStorage.setItem("quranAyahs",JSON.stringify(allAyahs));localStorage.setItem("quranSurahs",JSON.stringify(surahs));localStorage.setItem("quranCacheAt",String(Date.now()));localStorage.setItem("quranCacheVersion","2")}catch(e){}}
 async function init(){
   try{
     const cachedAt=Number(localStorage.getItem("quranCacheAt")||0);
-    if(cachedAt && Date.now()-cachedAt<86400000){allAyahs=JSON.parse(localStorage.getItem("quranAyahs")||"[]");surahs=JSON.parse(localStorage.getItem("quranSurahs")||"[]")}
+    const cacheVersion=localStorage.getItem("quranCacheVersion");
+    if(cachedAt && cacheVersion==="2" && Date.now()-cachedAt<86400000){allAyahs=JSON.parse(localStorage.getItem("quranAyahs")||"[]");surahs=JSON.parse(localStorage.getItem("quranSurahs")||"[]")}
     if(!surahs.length)surahs=await getJSON(API+"/surah");
     if(!allAyahs.length){
       const q=await getJSON(API+"/quran/"+EDITION);
-      if(q.surahs) allAyahs=Object.values(q.surahs).flatMap(s=>s.ayahs||[]);
-      else if(q.ayahs) allAyahs=q.ayahs;
+      if(q.surahs){
+        const groups=Array.isArray(q.surahs)?q.surahs:Object.values(q.surahs);
+        allAyahs=groups.flatMap(group=>(group.ayahs||[]).map(a=>({
+          ...a,
+          surahNumber: a.surah?.number || group.number,
+          surah: a.surah || surahs.find(s=>s.number===group.number) || {number:group.number,englishName:group.englishName}
+        })));
+      } else if(q.ayahs) {
+        allAyahs=q.ayahs.map(a=>({...a,surahNumber:a.surah?.number||a.surahNumber}));
+      }
       if(!allAyahs.length)throw new Error("The transliteration edition did not return verse data.");
       cacheData();
     }
