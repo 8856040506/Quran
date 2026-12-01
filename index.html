@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102f27">
+  <meta name="description" content="Read the Holy Quran in Roman English transliteration, organized by Para and Surah.">
+  <title>Al-Quran | Roman English Reader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="topline"></div>
+  <header class="site-header">
+    <a class="brand" href="#" id="homeLink" aria-label="Al-Quran home">
+      <span class="brand-mark">۞</span>
+      <span><strong>AL-QURAN</strong><small>THE NOBLE RECITATION</small></span>
+    </a>
+    <nav class="desktop-nav">
+      <a href="#reader">Read Quran</a><a href="#browse">Browse</a><a href="#about">About</a>
+    </nav>
+    <button class="theme-btn" id="themeToggle" title="Toggle reading theme" aria-label="Toggle reading theme">☾</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-pattern"></div>
+      <div class="hero-content">
+        <div class="eyebrow"><span></span> THE COMPLETE QURAN · 30 PARAS · 114 SURAHS</div>
+        <h1>Read. Reflect.<br><em>Reconnect.</em></h1>
+        <p>A peaceful space to read the Holy Quran in Roman English transliteration, with easy Para-wise and Surah-wise navigation.</p>
+        <div class="hero-actions">
+          <button class="primary-btn" id="startReading">Start Reading <span>→</span></button>
+          <button class="text-btn" id="continueReading">Continue Reading ↗</button>
+        </div>
+        <div class="hero-stats"><div><b>30</b><span>Paras</span></div><i></i><div><b>114</b><span>Surahs</span></div><i></i><div><b>6,236</b><span>Ayahs</span></div></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="halo"></div><div class="ornament">۞</div>
+        <div class="book"><div class="book-inner"><span>﷽</span><small>الْقُرْآنُ الْكَرِيمُ</small><b>AL-QURAN</b><i>THE HOLY QURAN</i></div></div>
+        <div class="floating f1">بِسْمِ اللَّهِ</div><div class="floating f2">ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</div>
+      </div>
+    </section>
+
+    <section class="quick-strip">
+      <div><span class="strip-icon">✦</span><span><b>Roman English</b><small>Pronunciation transliteration</small></span></div>
+      <div><span class="strip-icon">◷</span><span><b>Pick up where you left</b><small>Your progress is saved on this device</small></span></div>
+      <div><span class="strip-icon">⌕</span><span><b>Find any Ayah</b><small>Search across the Quran</small></span></div>
+    </section>
+
+    <section class="reader-section" id="reader">
+      <div class="section-heading">
+        <div><div class="eyebrow dark">YOUR READING SPACE</div><h2>Quran Reader</h2><p>Choose a Para or Surah to begin.</p></div>
+        <div class="reader-tools"><button class="tool-btn" id="bookmarkFilter">☆ Bookmarks</button><button class="tool-btn" id="fontMinus">A−</button><button class="tool-btn" id="fontPlus">A+</button></div>
+      </div>
+      <div class="global-search"><span>⌕</span><input id="ayahSearch" placeholder="Search Roman English transliteration across all Ayahs…"><button id="searchAyahs">Search Quran</button></div>
+      <div class="reader-panel">
+        <aside class="reader-sidebar">
+          <div class="tabs"><button class="tab active" data-tab="para">30 Paras</button><button class="tab" data-tab="surah">114 Surahs</button></div>
+          <div class="side-search"><span>⌕</span><input id="listSearch" placeholder="Search Para or Surah..."></div>
+          <div id="browseList" class="browse-list"><div class="loading">Loading Quran index…</div></div>
+        </aside>
+        <section class="reading-area">
+          <div class="reading-top">
+            <div><span class="reading-kicker" id="readingKicker">WELCOME</span><h3 id="readingTitle">Select a Para or Surah</h3><p id="readingMeta">Your reading will appear here.</p></div>
+            <div class="reading-nav"><button id="prevBtn" disabled>←</button><button id="nextBtn" disabled>→</button></div>
+          </div>
+          <div class="progress-wrap"><div class="progress-track"><span id="progressBar"></span></div><small id="progressLabel">Reading progress · 0%</small></div>
+          <div id="verses" class="verses">
+            <div class="welcome-card"><div class="welcome-star">۞</div><h4>Begin with the name of Allah</h4><p>Select any Para or Surah from the left to open its Roman English transliteration.</p><button class="primary-btn small" id="openFirst">Open Para 1 →</button></div>
+          </div>
+          <div class="reader-bottom"><button id="bottomPrev" disabled>← Previous</button><button id="bottomNext" disabled>Next →</button></div>
+        </section>
+      </div>
+      <p class="source-note">Transliteration is a reading aid and cannot fully represent every Arabic sound or tajweed rule. For correct recitation, learn from a qualified teacher and consult the Arabic Mushaf.</p>
+    </section>
+
+    <section class="browse-section" id="browse">
+      <div class="section-heading"><div><div class="eyebrow dark">EXPLORE THE QURAN</div><h2>Browse by Para or Surah</h2><p>Move through the complete Quran in the order that suits your reading.</p></div></div>
+      <div class="browse-cards">
+        <button class="browse-card" id="browsePara"><span class="card-symbol">۞</span><b>30 Paras</b><small>Read Juz by Juz</small><span class="card-arrow">↗</span></button>
+        <button class="browse-card" id="browseSurah"><span class="card-symbol">ٱ</span><b>114 Surahs</b><small>Read Surah by Surah</small><span class="card-arrow">↗</span></button>
+        <button class="browse-card" id="browseSaved"><span class="card-symbol">☆</span><b>Saved Ayahs</b><small>Your personal bookmarks</small><span class="card-arrow">↗</span></button>
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="about-ornament">۞</div><div class="eyebrow">A NOTE ON TRANSLITERATION</div>
+      <h2>Let the words bring you closer.</h2>
+      <p>This reader displays Quranic transliteration using Roman letters to help readers who are still learning Arabic script. Transliteration is not a replacement for the original Arabic Quran, and pronunciation can vary between transliteration systems.</p>
+    </section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">۞</span><span><strong>AL-QURAN</strong><small>THE NOBLE RECITATION</small></span></a><p>Read with care. Reflect with sincerity.</p><small>Quran text data provided by AlQuran Cloud · <a href="https://alquran.cloud/api" target="_blank" rel="noopener">API documentation</a></small></footer>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
